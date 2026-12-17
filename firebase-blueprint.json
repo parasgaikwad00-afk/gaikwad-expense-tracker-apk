@@ -1,0 +1,197 @@
+{
+  "entities": {
+    "Transaction": {
+      "title": "Transaction",
+      "description": "User financial transaction synced per user",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Authenticated owner UID"
+        },
+        "title": {
+          "type": "string",
+          "description": "Transaction title"
+        },
+        "amountINR": {
+          "type": "number",
+          "description": "Amount stored in INR base currency"
+        },
+        "type": {
+          "type": "string",
+          "enum": ["expense", "income"],
+          "description": "Transaction type"
+        },
+        "category": {
+          "type": "string",
+          "description": "Transaction category"
+        },
+        "paymentMethod": {
+          "type": "string",
+          "description": "Payment method"
+        },
+        "date": {
+          "type": "string",
+          "description": "ISO date YYYY-MM-DD"
+        },
+        "recurringMonthly": {
+          "type": "boolean",
+          "description": "Whether transaction repeats monthly"
+        },
+        "notes": {
+          "type": "string",
+          "description": "Optional notes"
+        },
+        "taxDeductible": {
+          "type": "boolean",
+          "description": "Whether tax deductible"
+        },
+        "reimbursable": {
+          "type": "boolean",
+          "description": "Whether reimbursable"
+        },
+        "createdAt": {
+          "type": "integer",
+          "description": "Client creation timestamp millis (immutable)"
+        },
+        "clientUpdatedAt": {
+          "type": "integer",
+          "description": "Client modification timestamp millis for conflict resolution"
+        },
+        "serverUpdatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()"
+        }
+      },
+      "required": [
+        "ownerId",
+        "title",
+        "amountINR",
+        "type",
+        "category",
+        "paymentMethod",
+        "date",
+        "recurringMonthly",
+        "taxDeductible",
+        "reimbursable",
+        "createdAt",
+        "clientUpdatedAt",
+        "serverUpdatedAt"
+      ]
+    },
+    "SavingsGoal": {
+      "title": "SavingsGoal",
+      "description": "User savings goal",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "name": { "type": "string" },
+        "targetINR": { "type": "number" },
+        "savedINR": { "type": "number" },
+        "deadline": { "type": "string" },
+        "color": { "type": "string" },
+        "clientUpdatedAt": { "type": "integer" },
+        "serverUpdatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "name",
+        "targetINR",
+        "savedINR",
+        "color",
+        "clientUpdatedAt",
+        "serverUpdatedAt"
+      ]
+    },
+    "QuickShortcut": {
+      "title": "QuickShortcut",
+      "description": "User quick add shortcut",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "label": { "type": "string" },
+        "amountINR": { "type": "number" },
+        "category": { "type": "string" },
+        "paymentMethod": { "type": "string" },
+        "clientUpdatedAt": { "type": "integer" },
+        "serverUpdatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "label",
+        "amountINR",
+        "category",
+        "paymentMethod",
+        "clientUpdatedAt",
+        "serverUpdatedAt"
+      ]
+    },
+    "CategoryBudget": {
+      "title": "CategoryBudget",
+      "description": "User category monthly budget limit",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "category": { "type": "string" },
+        "budgetINR": { "type": "number" },
+        "clientUpdatedAt": { "type": "integer" },
+        "serverUpdatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "category",
+        "budgetINR",
+        "clientUpdatedAt",
+        "serverUpdatedAt"
+      ]
+    },
+    "UserPreferences": {
+      "title": "UserPreferences",
+      "description": "Non-sensitive user preferences (PIN secrets strictly excluded)",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "trackerName": { "type": "string" },
+        "currency": { "type": "string" },
+        "monthlyBudgetINR": { "type": "number" },
+        "privacyMode": { "type": "boolean" },
+        "selectedTheme": { "type": "string" },
+        "clientUpdatedAt": { "type": "integer" },
+        "serverUpdatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "trackerName",
+        "currency",
+        "monthlyBudgetINR",
+        "privacyMode",
+        "selectedTheme",
+        "clientUpdatedAt",
+        "serverUpdatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/transactions/{transactionId}": {
+      "schema": { "$ref": "#/entities/Transaction" },
+      "description": "Transactions owned exclusively by userId"
+    },
+    "/users/{userId}/goals/{goalId}": {
+      "schema": { "$ref": "#/entities/SavingsGoal" },
+      "description": "Savings goals owned exclusively by userId"
+    },
+    "/users/{userId}/shortcuts/{shortcutId}": {
+      "schema": { "$ref": "#/entities/QuickShortcut" },
+      "description": "Quick shortcuts owned exclusively by userId"
+    },
+    "/users/{userId}/categoryBudgets/{budgetId}": {
+      "schema": { "$ref": "#/entities/CategoryBudget" },
+      "description": "Category budgets owned exclusively by userId"
+    },
+    "/users/{userId}/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/UserPreferences" },
+      "description": "Non-sensitive app preferences owned exclusively by userId"
+    }
+  }
+}

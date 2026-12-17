@@ -1,0 +1,8 @@
+{
+  "name": "Gaikwad Expense Tracker",
+  "description": "A responsive daily expense and personal cashflow tracker with multi-currency support, interactive category charts, recurring bills, and local backup.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
