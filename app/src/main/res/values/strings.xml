@@ -1,3 +1,4 @@
 <resources>
     <string name="app_name">Gaikwad Expense Tracker</string>
+    <string name="upi_listener_service_name">Smart UPI Payment Detector</string>
 </resources>
